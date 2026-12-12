@@ -23,10 +23,27 @@ function Login() {
       const endpoint =
         role === "user" ? "/auth/login" : "/auth/foodpartner/login";
 
-      await api.post(endpoint, {
+      const response = await api.post(endpoint, {
         email,
         password,
       });
+
+      if (response.data?.success === false) {
+        if (response.data.code === "USER_NOT_FOUND") {
+          setMessage(
+            "You are not a FoodKart user. Please register first or check your email.",
+          );
+        } else if (response.data.code === "PARTNER_NOT_FOUND") {
+          setMessage(
+            "You are not registered as a FoodKart food partner. Please register first or check your email.",
+          );
+        } else {
+          setMessage(
+            response.data.message || "Login failed. Please try again.",
+          );
+        }
+        return;
+      }
 
       setAuthenticatedRole(role);
 
