@@ -69,8 +69,8 @@ FoodKart is a full-stack food ordering application. Customers can discover food,
 ### 1. Get the code
 
 ```bash
-git clone https://github.com/ritika2006rai/Tasty_Town.git
-cd Tasty_Town
+git clone https://github.com/mukesh45m/Foodkart.git
+cd Foodkart
 ```
 
 ### 2. Configure and start the backend
@@ -90,7 +90,7 @@ NODE_ENV=development
 MONGODB_URI=mongodb://127.0.0.1:27017/foodkart
 JWT_SECRET=replace-with-a-long-random-secret
 ADMIN_JWT_SECRET=replace-with-a-different-long-random-secret
-FRONTEND_URLS=http://localhost:5173
+FRONTEND_URLS=http://localhost:5173,https://foodkart-lemon.vercel.app
 
 ADMIN_NAME=FoodKart Admin
 ADMIN_EMAIL=admin@example.com
@@ -147,13 +147,13 @@ Open the Vite URL shown in the terminal (normally `http://localhost:5173`). The 
 
 All application endpoints are under `/api`.
 
-| Route | Purpose |
-| --- | --- |
-| `/auth` | Customer and food partner registration, login, and logout |
-| `/food` | Browse food and manage partner food listings |
-| `/cart` | Manage the signed-in customer's cart |
+| Route     | Purpose                                                               |
+| --------- | --------------------------------------------------------------------- |
+| `/auth`   | Customer and food partner registration, login, and logout             |
+| `/food`   | Browse food and manage partner food listings                          |
+| `/cart`   | Manage the signed-in customer's cart                                  |
 | `/orders` | Place orders, handle payment verification, and track or update orders |
-| `/admin` | Admin login, management tools, settings, and analytics |
+| `/admin`  | Admin login, management tools, settings, and analytics                |
 
 The health check is `GET /health` (outside the `/api` prefix).
 
@@ -177,5 +177,5 @@ The backend package does not currently define an automated test suite.
 
 - Configure the production MongoDB URI, JWT secrets, frontend origins, ImageKit keys, and Razorpay keys in the backend hosting environment.
 - Set the frontend's `VITE_API_URL` to the deployed API base URL, including `/api`.
-- The Vercel rewrite in `frontend/vercel.json` currently targets the project's existing Render API host. Update its destination if the backend is deployed to a different host.
+- The Vercel rewrite in `frontend/vercel.json` proxies `/api` requests to `https://foodkart-best.onrender.com`.
 - Use HTTPS in production so secure authentication cookies can be set correctly.

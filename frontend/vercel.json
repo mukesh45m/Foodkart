@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://tasty-town-ghyh.onrender.com/api/:path*"
+      "destination": "https://foodkart-best.onrender.com/api/:path*"
     }
   ]
 }
