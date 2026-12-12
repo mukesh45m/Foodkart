@@ -3,6 +3,10 @@
     {
       "source": "/api/:path*",
       "destination": "https://foodkart-best.onrender.com/api/:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
     }
   ]
 }
