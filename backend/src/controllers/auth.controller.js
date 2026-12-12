@@ -80,8 +80,10 @@ async function loginUser(req, res) {
         email
     })
     if (!user) {
-        return res.status(400).json({
-            message: "Invalid email or password"
+        return res.status(404).json({
+            success: false,
+            code: "USER_NOT_FOUND",
+            message: "You are not a FoodKart user. Please register first."
         })
     }
 
@@ -157,8 +159,10 @@ async function loginFoodPartner(req, res) {
     const { email, password } = req.body;
     const foodPartner = await foodPartnerModel.findOne({ email });
     if (!foodPartner) {
-        return res.status(400).json({
-            message: "Invalid email or password"
+        return res.status(404).json({
+            success: false,
+            code: "PARTNER_NOT_FOUND",
+            message: "You are not registered as a FoodKart food partner. Please register first."
         });
     }
     const isPasswordValid = await bcrypt.compare(password, foodPartner.password);
