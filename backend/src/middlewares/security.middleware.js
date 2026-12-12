@@ -1,15 +1,27 @@
 
+const normalizeOrigin = (origin) => {
+
+    try {
+
+        return new URL(origin.trim()).origin;
+
+    } catch {
+
+        return "";
+
+    }
+
+};
+
 const allowedOrigins = new Set(
 
     (
-        process.env.FRONTEND_URLS ||
-        process.env.FRONTEND_URL ||
-        "http://localhost:5173"
+        `${process.env.FRONTEND_URLS || ""},${process.env.FRONTEND_URL || ""},http://localhost:5173,https://foodkart-lemon.vercel.app`
     )
 
         .split(",")
 
-        .map(origin => origin.trim())
+        .map(normalizeOrigin)
 
         .filter(Boolean)
 
@@ -30,7 +42,9 @@ const corsOptions = {
 
     origin(origin, callback) {
 
-        if (!origin || allowedOrigins.has(origin)) {
+        const normalizedOrigin = origin ? normalizeOrigin(origin) : "";
+
+        if (!origin || allowedOrigins.has(normalizedOrigin)) {
 
             return callback(null, true);
 
@@ -104,7 +118,9 @@ function verifyTrustedOrigin(req, res, next) {
 
     }
 
-    if (!origin || !allowedOrigins.has(origin)) {
+    const normalizedOrigin = origin ? normalizeOrigin(origin) : "";
+
+    if (!normalizedOrigin || !allowedOrigins.has(normalizedOrigin)) {
 
         return res.status(403).json({
             success: false,

@@ -13,14 +13,22 @@ function verifyAdminOrigin(req, res, next) {
 
     }
 
-    const allowedOrigins = (
-        process.env.FRONTEND_URLS ||
-        process.env.FRONTEND_URL ||
-        "http://localhost:5173"
-    )
-        .split(",")
-        .map((origin) => origin.trim())
-        .filter(Boolean);
+    const normalizeOrigin = (origin) => {
+        try {
+            return new URL(origin.trim()).origin;
+        } catch {
+            return "";
+        }
+    };
+
+    const allowedOrigins = new Set(
+        (
+            `${process.env.FRONTEND_URLS || ""},${process.env.FRONTEND_URL || ""},http://localhost:5173,https://foodkart-lemon.vercel.app`
+        )
+            .split(",")
+            .map(normalizeOrigin)
+            .filter(Boolean)
+    );
 
     const requestOrigin = req.get("Origin");
 
@@ -37,7 +45,7 @@ function verifyAdminOrigin(req, res, next) {
     // Verify request origin
     if (
         !requestOrigin ||
-        !allowedOrigins.includes(requestOrigin)
+        !allowedOrigins.has(normalizeOrigin(requestOrigin))
     ) {
 
         return res.status(403).json({
