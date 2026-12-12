@@ -10,7 +10,7 @@ function getAdminCookieOptions() {
 
     const sameSite = (
         process.env.ADMIN_COOKIE_SAME_SITE ||
-        "lax"
+        (isProduction ? "none" : "lax")
     ).toLowerCase();
 
     if (!["lax", "strict", "none"].includes(sameSite)) {
@@ -66,10 +66,7 @@ function issueAdminToken(res, admin) {
     );
 
     res.cookie("adminToken", token, {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: "lax",
-        path: "/",
+        ...getAdminCookieOptions(),
         maxAge: 8 * 60 * 60 * 1000
     });
 }
