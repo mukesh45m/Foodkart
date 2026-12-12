@@ -63,7 +63,7 @@ function Login() {
 
                 <div className="absolute bottom-16 left-12 right-12 text-white">
                     <span className="mb-5 inline-block rounded-full bg-white/20 px-5 py-2 text-sm font-semibold backdrop-blur-md">
-                        🍽️ Welcome to Cafeteria
+                        🍽️ Welcome to FoodKart
                     </span>
 
                     <h1 className="max-w-lg text-5xl font-extrabold leading-tight">
@@ -98,7 +98,7 @@ function Login() {
                         </span>
 
                         <span className="text-3xl font-extrabold tracking-tight text-gray-900">
-                            Cafeteria
+                            FoodKart
                             <span className="text-rose-600">.</span>
                         </span>
                     </Link>
@@ -252,7 +252,7 @@ function Login() {
                     </div>
 
                     <p className="mt-7 text-center text-xs text-gray-400">
-                        © {new Date().getFullYear()} Cafeteria.
+                        © {new Date().getFullYear()} FoodKart.
                         All rights reserved.
                     </p>
                 </div>

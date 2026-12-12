@@ -92,6 +92,15 @@ async function loginUser(req, res) {
         })
     }
 
+    if (user.isBlocked === true) {
+        return res.status(403).json({
+            success: false,
+            code: "ACCOUNT_BLOCKED",
+            message:
+                "Your account has been blocked. Please contact support."
+        });
+    }
+
     issueAuthToken(res, user._id);
 
     res.status(200).json({
@@ -128,7 +137,8 @@ async function registerFoodPartner(req, res) {
     const foodPartner = await foodPartnerModel.create({
         name,
         email,
-        password: hashedPassword
+        password: hashedPassword,
+        status: "pending"
     });
 
     issueAuthToken(res, foodPartner._id);
@@ -157,6 +167,28 @@ async function loginFoodPartner(req, res) {
             message: "Invalid email or password"
         });
     }
+
+    const partnerStatus =
+        foodPartner.status || "approved";
+
+    if (partnerStatus === "pending") {
+        return res.status(403).json({
+            success: false,
+            code: "PARTNER_PENDING",
+            message:
+                "Your restaurant is waiting for admin approval."
+        });
+    }
+
+    if (partnerStatus !== "approved") {
+        return res.status(403).json({
+            success: false,
+            code: "PARTNER_SUSPENDED",
+            message:
+                "Your restaurant account is restricted. Please contact support."
+        });
+    }
+
     issueAuthToken(res, foodPartner._id);
     res.status(200).json({
         message: "Login successful",

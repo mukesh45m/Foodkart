@@ -45,6 +45,51 @@ async function fetchPaymentDetails(paymentId) {
     return getClient().payments.fetch(paymentId);
 }
 
+function toPaise(amount) {
+    if (
+        typeof amount !== "number" ||
+        !Number.isFinite(amount) ||
+        amount <= 0 ||
+        Math.abs(amount * 100 - Math.round(amount * 100)) > 0.000001
+    ) {
+        throw new Error("Amount must be a positive value with at most two decimals");
+    }
+
+    const amountPaise = Math.round(amount * 100);
+    if (!Number.isSafeInteger(amountPaise)) {
+        throw new Error("Amount exceeds the supported payment range");
+    }
+
+    return amountPaise;
+}
+
+async function fetchVerifiedPayment(order) {
+    if (
+        !order ||
+        typeof order.razorpayOrderId !== "string" ||
+        !order.razorpayOrderId ||
+        typeof order.razorpayPaymentId !== "string" ||
+        !order.razorpayPaymentId
+    ) {
+        throw new Error("Order is missing Razorpay payment identifiers");
+    }
+
+    const payment = await fetchPaymentDetails(
+        order.razorpayPaymentId
+    );
+
+    if (
+        payment.id !== order.razorpayPaymentId ||
+        payment.order_id !== order.razorpayOrderId ||
+        payment.amount !== toPaise(Number(order.grandTotal)) ||
+        payment.currency !== "INR"
+    ) {
+        throw new Error("Gateway payment does not match the order");
+    }
+
+    return payment;
+}
+
 function verifyPaymentSignature(razorpayOrderId, razorpayPaymentId, signature) {
     const { keySecret } = getCredentials();
     if (
@@ -68,5 +113,7 @@ function verifyPaymentSignature(razorpayOrderId, razorpayPaymentId, signature) {
 module.exports = {
     createPaymentOrder,
     fetchPaymentDetails,
+    fetchVerifiedPayment,
+    toPaise,
     verifyPaymentSignature
 };

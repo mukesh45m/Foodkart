@@ -9,9 +9,14 @@ node_modules/
 # Build files
 dist/
 build/
+coverage/
+.vercel/
 
 # Logs
 *.log
+
+# OS files
+.DS_Store
 
 # Editor files
 .vscode/

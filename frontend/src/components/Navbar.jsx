@@ -60,7 +60,7 @@ function Navbar() {
 
                     <div className="flex flex-col">
                         <span className="text-2xl font-extrabold tracking-tight text-gray-900">
-                            TasteTown
+                            FoodKart
                             <span className="text-rose-600">.</span>
                         </span>
 

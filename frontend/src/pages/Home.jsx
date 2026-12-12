@@ -392,7 +392,7 @@ function Home() {
       {/* FOOTER */}
       <footer className="bg-gray-950 px-5 py-10 text-center text-white">
         <h2 className="text-2xl font-extrabold">
-          Cafeteria<span className="text-rose-500">.</span>
+          FoodKart<span className="text-rose-500">.</span>
         </h2>
 
         <p className="mt-3 text-sm text-gray-400">
@@ -400,7 +400,7 @@ function Home() {
         </p>
 
         <p className="mt-5 text-xs text-gray-500">
-          © {new Date().getFullYear()} Cafeteria.
+          © {new Date().getFullYear()} FoodKart.
           All rights reserved.
         </p>
       </footer>

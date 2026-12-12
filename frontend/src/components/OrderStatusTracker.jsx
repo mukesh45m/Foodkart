@@ -193,7 +193,7 @@ function OrderStatusTracker({ status }) {
                         </h3>
 
                         <p className="mt-2 text-sm text-green-600">
-                            Thank you for choosing Cafeteria.
+                            Thank you for choosing FoodKart.
                         </p>
 
                     </div>

@@ -21,6 +21,29 @@ const foodPartnerSchema = new mongoose.Schema(
             type: String,
             required: true,
         },
+
+        status: {
+            type: String,
+            enum: ["pending", "approved", "suspended"],
+            default: "approved",
+            index: true,
+        },
+
+        approvedAt: {
+            type: Date,
+            default: null,
+        },
+
+        suspendedAt: {
+            type: Date,
+            default: null,
+        },
+
+        statusUpdatedBy: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "admin",
+            default: null,
+        },
     },
     {
         timestamps: true,

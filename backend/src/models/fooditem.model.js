@@ -33,6 +33,30 @@ const foodItemSchema = new mongoose.Schema(
             type: mongoose.Schema.Types.ObjectId,
             ref: "FoodPartner",
             required: true
+        },
+
+        isHidden: {
+            type: Boolean,
+            default: false,
+            index: true
+        },
+
+        hiddenAt: {
+            type: Date,
+            default: null
+        },
+
+        hiddenReason: {
+            type: String,
+            trim: true,
+            maxlength: 300,
+            default: null
+        },
+
+        moderatedBy: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "admin",
+            default: null
         }
     },
     {

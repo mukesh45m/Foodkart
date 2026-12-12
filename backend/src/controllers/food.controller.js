@@ -1,4 +1,5 @@
 const foodModel = require('../models/fooditem.model');
+const foodPartnerModel = require("../models/foodpartner.model");
 const storageService = require('../services/storage.service');
 const{v4:uuidv4} = require('uuid');
 
@@ -67,8 +68,23 @@ async function createFood(req, res) {
 
 async function getFoodItems(req, res) {
     try {
+        const approvedPartnerIds =
+            await foodPartnerModel.find({
+                $or: [
+                    { status: "approved" },
+                    { status: { $exists: false } }
+                ]
+            }).distinct("_id");
+
+        const visibilityFilter = {
+            isHidden: { $ne: true },
+            foodPartner: {
+                $in: approvedPartnerIds
+            }
+        };
+
         const foodItems = await foodModel
-            .find({})
+            .find(visibilityFilter)
             .populate("foodPartner", "name")
             .sort({ createdAt: -1 });
         return res.status(200).json({
@@ -83,12 +99,29 @@ async function getFoodItems(req, res) {
 
 async function getFoodItem(req, res) {
     try {
+        const approvedPartnerIds =
+            await foodPartnerModel.find({
+                $or: [
+                    { status: "approved" },
+                    { status: { $exists: false } }
+                ]
+            }).distinct("_id");
+
         const foodItem = await foodModel
-            .findById(req.params.foodId)
+            .findOne({
+                _id: req.params.foodId,
+                isHidden: { $ne: true },
+                foodPartner: {
+                    $in: approvedPartnerIds
+                }
+            })
             .populate("foodPartner", "name");
 
         if (!foodItem) {
-            return res.status(404).json({ message: "Food item not found" });
+            return res.status(404).json({
+                success: false,
+                message: "Food item is currently unavailable"
+            });
         }
 
         return res.status(200).json({ foodItem });

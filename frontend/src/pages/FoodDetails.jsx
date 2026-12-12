@@ -237,7 +237,7 @@ function FoodDetails() {
                 {!loading && !error && food && (
                     <div className="mt-10 text-center">
                         <p className="text-sm text-gray-500">
-                            ❤️ Good Food, Good Mood — Cafeteria
+                            ❤️ Good Food, Good Mood — FoodKart
                         </p>
                     </div>
                 )}

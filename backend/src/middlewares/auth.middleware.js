@@ -26,6 +26,21 @@ async function authFoodPartnerMiddleware(req, res, next) {
             });
         }
 
+        const partnerStatus =
+            foodPartner.status || "approved";
+
+        if (partnerStatus !== "approved") {
+            return res.status(403).json({
+                success: false,
+                code: partnerStatus === "pending"
+                    ? "PARTNER_PENDING"
+                    : "PARTNER_SUSPENDED",
+                message: partnerStatus === "pending"
+                    ? "Your restaurant is waiting for approval."
+                    : "Your restaurant account is restricted."
+            });
+        }
+
         req.foodPartner = foodPartner;
         next();
 
@@ -55,6 +70,15 @@ async function authUserMiddleware(req, res, next) {
         if (!user) {
             return res.status(401).json({
                 message: "User not found"
+            });
+        }
+
+        if (user.isBlocked === true) {
+            return res.status(403).json({
+                success: false,
+                code: "ACCOUNT_BLOCKED",
+                message:
+                    "Your account has been blocked. Please contact support."
             });
         }
 

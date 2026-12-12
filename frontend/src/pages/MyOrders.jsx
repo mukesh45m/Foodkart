@@ -384,7 +384,7 @@ function MyOrders() {
             <footer className="mt-10 bg-gray-950 px-5 py-8 text-center text-white">
 
                 <h2 className="text-2xl font-extrabold">
-                    Cafeteria
+                    FoodKart
                     <span className="text-rose-500">.</span>
                 </h2>
 
@@ -393,7 +393,7 @@ function MyOrders() {
                 </p>
 
                 <p className="mt-4 text-xs text-gray-500">
-                    © {new Date().getFullYear()} Cafeteria.
+                    © {new Date().getFullYear()} FoodKart.
                     All rights reserved.
                 </p>
 

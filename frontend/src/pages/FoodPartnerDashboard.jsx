@@ -183,7 +183,7 @@ function FoodPartnerDashboard() {
 
                             <p className="mt-4 max-w-xl text-sm leading-7 text-gray-300 sm:text-base">
                                 Manage your restaurant, update your menu
-                                and grow your food business with Cafeteria.
+                                and grow your food business with FoodKart.
                             </p>
                         </div>
 
@@ -669,7 +669,7 @@ function FoodPartnerDashboard() {
             <footer className="mt-12 bg-gray-950 px-5 py-9 text-center text-white">
 
                 <h2 className="text-2xl font-extrabold">
-                    Cafeteria
+                    FoodKart
                     <span className="text-rose-500">.</span>
                 </h2>
 
@@ -678,7 +678,7 @@ function FoodPartnerDashboard() {
                 </p>
 
                 <p className="mt-4 text-xs text-gray-500">
-                    © {new Date().getFullYear()} Cafeteria.
+                    © {new Date().getFullYear()} FoodKart.
                     All rights reserved.
                 </p>
 

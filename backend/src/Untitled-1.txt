@@ -1,2 +1,0 @@
-user =>foods rwwls,view food items
-food partner => list food items

@@ -4,6 +4,7 @@ const { validPrice } = require("./cart.controller");
 const mongoose = require("mongoose");
 const crypto = require("crypto");
 const paymentService = require("../services/payment.service");
+const { isFoodAvailable } = require("../utils/foodAvailability");
 
 function paymentMatchesOrder(payment, order) {
     return Boolean(payment) &&
@@ -46,7 +47,7 @@ async function createOrder(req, res) {
     try {
         const cart = await cartModel.findOne({ customer: req.user._id }).populate({
             path: "items.foodItem",
-            select: "name photo category price foodPartner",
+            select: "name photo category price foodPartner isHidden",
             populate: {
                 path: "foodPartner",
                 select: "name"
@@ -55,6 +56,28 @@ async function createOrder(req, res) {
 
         if (!cart || cart.items.length === 0) {
             return res.status(400).json({ message: "Your cart is empty" });
+        }
+
+        const foods = cart.items.map((cartItem) => cartItem.foodItem);
+
+        if (foods.some((food) => !food)) {
+            return res.status(409).json({
+                success: false,
+                code: "FOOD_UNAVAILABLE",
+                message:
+                    "One or more food items are unavailable. Please update your cart."
+            });
+        }
+
+        for (const food of foods) {
+            if (!(await isFoodAvailable(food))) {
+                return res.status(409).json({
+                    success: false,
+                    code: "FOOD_UNAVAILABLE",
+                    message:
+                        "One or more food items are unavailable. Please update your cart."
+                });
+            }
         }
 
         const firstFood = cart.items[0].foodItem;
@@ -227,6 +250,8 @@ async function verifyRazorpayPayment(req, res) {
             return res.status(409).json({ message: "This order is not awaiting payment" });
         }
 
+        const verifiedAt = new Date();
+
         const paidOrder = await orderModel.findOneAndUpdate(
             {
                 _id: order._id,
@@ -239,7 +264,9 @@ async function verifyRazorpayPayment(req, res) {
                 $set: {
                     status: "placed",
                     paymentStatus: "paid",
-                    razorpayPaymentId: razorpay_payment_id
+                    razorpayPaymentId: razorpay_payment_id,
+                    paymentVerifiedAt: verifiedAt,
+                    paidAt: verifiedAt
                 }
             },
             { returnDocument: "after", runValidators: true }

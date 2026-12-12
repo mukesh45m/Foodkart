@@ -65,7 +65,7 @@ function Checkout() {
                 key: payment.keyId,
                 amount: payment.amount,
                 currency: payment.currency,
-                name: "Cafeteria",
+                name: "FoodKart",
                 description: `Food order ${pendingOrder._id}`,
                 order_id: payment.razorpayOrderId,
 
@@ -164,7 +164,7 @@ function Checkout() {
 
                         <p className="mt-3 leading-7 text-gray-500">
                             Your order has been placed successfully.
-                            Thank you for choosing Cafeteria.
+                            Thank you for choosing FoodKart.
                         </p>
 
                         {/* ORDER INFORMATION */}
@@ -685,7 +685,7 @@ function Checkout() {
                                     </div>
 
                                     <p className="mt-5 text-center text-xs text-gray-400">
-                                        Thank you for choosing Cafeteria.
+                                        Thank you for choosing FoodKart.
                                     </p>
 
                                 </aside>

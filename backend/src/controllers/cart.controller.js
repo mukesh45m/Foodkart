@@ -2,6 +2,7 @@ const mongoose = require("mongoose");
 const cartModel = require("../models/cart.model");
 const foodModel = require("../models/fooditem.model");
 const foodPartnerModel = require("../models/foodpartner.model");
+const { isFoodAvailable } = require("../utils/foodAvailability");
 
 const MAX_QUANTITY = 99;
 
@@ -116,6 +117,13 @@ async function addItem(req, res) {
         if (!food) {
             return res.status(404).json({ message: "Food item not found" });
         }
+        if (!(await isFoodAvailable(food))) {
+            return res.status(409).json({
+                success: false,
+                code: "FOOD_UNAVAILABLE",
+                message: "This food item is currently unavailable"
+            });
+        }
         if (!food.foodPartner || !validPrice(food.price)) {
             return res.status(400).json({ message: "This food item is not available for ordering" });
         }
@@ -184,12 +192,20 @@ async function updateItemQuantity(req, res) {
     try {
         const [cart, food] = await Promise.all([
             cartModel.findOne({ customer: req.user._id }),
-            foodModel.findById(req.params.foodId).select("price")
+            foodModel.findById(req.params.foodId)
+                .select("price foodPartner isHidden")
         ]);
         if (!cart) {
             return res.status(404).json({ message: "Cart not found" });
         }
-        if (!food || !validPrice(food.price)) {
+        if (!(await isFoodAvailable(food))) {
+            return res.status(409).json({
+                success: false,
+                code: "FOOD_UNAVAILABLE",
+                message: "This food item is currently unavailable"
+            });
+        }
+        if (!validPrice(food.price)) {
             return res.status(400).json({ message: "This food item is not available for ordering" });
         }
 
